@@ -179,7 +179,7 @@ Outras medidas:
 **Pré-requisitos:** Node.js 18.18 ou superior.
 
 ```bash
-git clone https://github.com/<seu-usuario>/andrea-fonseca-patisserie.git
+git clone https://github.com/Gabriel-Soriano-Albuquerque/andrea-fonseca-patisserie.git
 cd andrea-fonseca-patisserie
 npm install
 npm run dev          # http://localhost:3000
@@ -254,7 +254,7 @@ src/
 
 <div align="center">
 
-Desenvolvido por **Gabriel Soriano**
+Desenvolvido por **[Gabriel Soriano Albuquerque](https://github.com/Gabriel-Soriano-Albuquerque)**
 
 <sub>Fotos dos produtos: Andréa Fonseca Pâtisserie. Algumas imagens dos kits de festa são de referência (Pexels, licença livre).<br/>
 Marca e logotipo © Andréa Fonseca Pâtisserie. Todos os direitos reservados.</sub>
