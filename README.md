@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Andréa Fonseca Pâtisserie — site
 
-## Getting Started
+Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Lucide.
 
-First, run the development server:
+## Rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev            # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Variáveis de ambiente
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variável | Uso |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Domínio de produção (SEO, sitemap, Open Graph, JSON-LD). Ex.: `https://www.andreafonsecapatissier.com.br` |
+| `NEXT_PUBLIC_SHOW_PENDING` | `true` só para revisão: mostra marcadores "link pendente" onde ainda faltam dados. **Não usar em produção.** |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Onde editar o conteúdo
 
-## Learn More
+Tudo fica em `src/content/`:
 
-To learn more about Next.js, take a look at the following resources:
+| Arquivo | O que contém |
+|---|---|
+| `site.ts` | Nome, endereço, WhatsApp, Instagram, **links do iFood e 99**, link do Google, **horários** |
+| `categories.ts` | Categorias do cardápio (e fotos de cada uma) |
+| `about.ts` | Textos da história (provisórios: `isProvisional: true`) |
+| `reviews.ts` | Somente avaliações reais; com a lista vazia, a seção não aparece |
+| `navigation.ts` | Itens do menu e do rodapé |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Regra do projeto:** campo `null` significa dado ainda não informado. O botão ou a informação correspondente não aparece no site até ser preenchido. Nada é inventado.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Marca
 
-## Deploy on Vercel
+`public/brand/`: recortes **sem alteração** do arquivo original enviado (logo, florais, banner).
+São versões provisórias com fundo creme. Substitua pelos arquivos transparentes exportados do arquivo-fonte.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Páginas
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Home · Cardápio · Bolos personalizados (montador → WhatsApp) · Encomendas · Delivery · Sobre nós · Contato · Avaliações.
+
+## Conteúdo extra
+
+| Arquivo | O que contém |
+|---|---|
+| `src/content/products.ts` | Cardápio (preço de balcão; `null` = "Consulte") |
+| `src/content/special-orders.ts` | Kits de festa da página Encomendas |
+| `src/content/cake-builder.ts` | Etapas e sugestões do "Monte seu bolo" |
+
+## Segurança e qualidade
+
+Cabeçalhos de segurança (CSP, HSTS, etc.) em `next.config.ts`. Lighthouse: Acessibilidade, Boas práticas e SEO = 100.

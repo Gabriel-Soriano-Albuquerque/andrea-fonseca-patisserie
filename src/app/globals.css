@@ -1,26 +1,104 @@
 @import "tailwindcss";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource-variable/manrope";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * PALETA — extraída da logo original
+ * rosa  #F68A90 ("Andréa") · verde-água #18B4A8 ("Fonseca") · marrom #784212 ("PÂTISSERIE")
+ * As variações "deep" existem para garantir contraste AA em textos e botões.
+ */
+@theme {
+  --color-cream: #fef9f3;
+  --color-cream-200: #f8efe3;
+  --color-rose: #f68a90;
+  --color-rose-50: #fff4f4;
+  --color-rose-100: #fce3e4;
+  --color-rose-200: #f9cdd0;
+  --color-rose-deep: #b84755;
+  --color-rose-deeper: #9c3a47;
+  --color-teal: #18b4a8;
+  --color-teal-50: #eef9f7;
+  --color-teal-100: #d6f1ee;
+  --color-teal-deep: #0b6f67;
+  --color-teal-deeper: #085650;
+  --color-brown: #784212;
+  --color-ink: #4a2a12;
+  --color-ink-soft: #6e5242;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --radius-arch: 999px 999px 1.25rem 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(120 66 18 / 0.04), 0 8px 24px -12px rgb(120 66 18 / 0.18);
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Altura atual do cabeçalho, para elementos "sticky" logo abaixo dele */
+:root { --header-offset: 5rem; }
+@media (min-width: 768px) { :root { --header-offset: 7rem; } }
+:root[data-header="compact"] { --header-offset: 4rem; }
+:root[data-header="hidden"] { --header-offset: 0px; }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-serif text-brown;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    @apply bg-rose-100 text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    @apply font-sans text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-teal-deep sm:tracking-[0.28em];
+  }
+  .leader {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 1.5px dotted color-mix(in srgb, var(--color-brown) 35%, transparent);
+    transform: translateY(-0.3em);
+  }
+  .rounded-arch {
+    border-radius: var(--radius-arch);
+  }
+}
+
+/* Revelação suave ao rolar (controlada por <Reveal />) */
+/* Só esconde quando o JS está ativo — sem JS, todo o conteúdo fica visível. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
