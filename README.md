@@ -11,7 +11,9 @@ Site de uma confeitaria real do Espinheiro, em Recife. Apresenta a marca, mostra
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Lighthouse](https://img.shields.io/badge/Lighthouse-A11y_100_·_SEO_100-0B6F67)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)
 
+**[🌐 Ver site ao vivo: www.andreafonsecapatisserie.com.br](https://www.andreafonsecapatisserie.com.br)**
 </div>
 
 <p align="center">
