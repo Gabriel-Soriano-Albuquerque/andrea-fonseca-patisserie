@@ -50,7 +50,7 @@ export const site = {
      * a nota e o total atualizados direto do Google (ver src/lib/google-rating.ts)
      * e só usa estes números se a consulta falhar.
      */
-    rating: { value: 5.0, count: 43, checkedAt: "2026-11-27" } as {
+    rating: { value: 5.0, count: 61, checkedAt: "2026-12-11" } as {
       value: number;
       count: number;
       checkedAt: string;
